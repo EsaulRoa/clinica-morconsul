@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --primary-color: #0ea5e9; /* sky-500 default original */
+        --primary-dark: #0369a1; /* sky-700 original */
+        --primary-light: #e0f2fe; /* sky-100 original */
+        --secondary-color: #64748b; /* slate-500 */
+    }
+
+    /* Regla universal para subrayado/resaltado de texto */
+    ::selection {
+        background-color: var(--primary-light);
+        color: var(--primary-dark);
+    }
+    .dark ::selection {
+        background-color: var(--primary-dark);
+        color: white;
+    }
+
+    /* Inyección de color para Checkboxes y Radios que Tailwind haya renderizado */
+    [type="checkbox"], [type="radio"] {
+        accent-color: var(--primary-color);
+    }
+    [type="checkbox"]:checked, [type="radio"]:checked {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+    }
+    [type="checkbox"]:focus, [type="radio"]:focus {
+        @apply ring-primary;
+    }
+
+    body {
+        @apply overflow-x-hidden;
+    }
+
+    /* Forzar que los campos mantengan texto negro ya que conservan su fondo blanco nativo */
+    .dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+    .dark select,
+    .dark option,
+    .dark textarea {
+        @apply text-gray-900;
+    }
+
+    /* Regla maestra: Si un contenedor conserva fondo blanco en modo oscuro, su texto debe ser oscuro */
+    .dark .bg-white {
+        @apply text-gray-900;
+    }
+
+    /* Fix para autocompletables Select2 (No usan .bg-white de Tailwind) */
+    .dark .select2-container {
+        @apply text-gray-900;
+    }
+
+    /* Regla maestra para forzar que todos los títulos inyectados en el header superior se vuelvan blancos en dark mode */
+    .dark header h1, 
+    .dark header h2, 
+    .dark header h3 {
+        @apply text-white !important;
+    }
+    .dark header p {
+        @apply text-gray-300 !important;
+    }
+}
+
+@layer components {
+    .glass-card {
+        @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+    }
+    
+    .input-focus-effect {
+        @apply transition-all duration-200 focus:ring-4 focus:ring-primary/10 focus:border-primary shadow-sm;
+    }
+
+    /* Efectos Dinámicos de Tabla (Hover reactivo al Rol) */
+    tbody tr {
+        transition: all 0.2s ease-in-out;
+    }
+    tbody tr:hover td {
+        background-color: color-mix(in sRGB, var(--primary-color) 5%, transparent) !important;
+    }
+    tbody tr:hover td:first-child {
+        box-shadow: inset 4px 0 0 0 var(--primary-color);
+    }
+    .dark tbody tr:hover td {
+        background-color: color-mix(in sRGB, var(--primary-color) 10%, transparent) !important;
+    }
+    .dark tbody tr:hover td:first-child {
+        box-shadow: inset 4px 0 0 0 var(--primary-color);
+    }
+
+    /* Scrollbar Dinámico basado en Rol */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: var(--primary-light);
+        border-radius: 10px;
+    }
+    .custom-scrollbar:hover::-webkit-scrollbar-thumb {
+        background: var(--secondary-color);
+    }
+    .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: var(--primary-dark);
+    }
+
+    /* Spinner dinamico para futura implementacion */
+    .loader-primary {
+        border: 3px solid var(--primary-light);
+        border-top: 3px solid var(--primary-color);
+        border-radius: 50%;
+        width: 24px;
+        height: 24px;
+        animation: spin 1s linear infinite;
+    }
+    .dark .loader-primary {
+        border: 3px solid var(--primary-dark);
+        border-top: 3px solid var(--primary-light);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+}
+
+/* Clases de utilidad personalizadas por si Tailwind falla en detectar el color dinámico */
+.bg-primary { background-color: var(--primary-color) !important; }
+.text-primary { color: var(--primary-color) !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+.hover\:bg-primary-dark:hover { background-color: var(--primary-dark) !important; }
+.bg-primary-light { background-color: var(--primary-light) !important; }
+
+[x-cloak] {
+    display: none !important;
+}
